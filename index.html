@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>C Programming Assignments</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://kit.fontawesome.com/e98ca68c2a.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <span class="tag">BCA First Semester</span>
+            <h1>C Programming Assignments</h1>
+            <p>Ananya Malgara &nbsp;|&nbsp; Dezyne École College</p>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="main">
+
+        <!-- Program picker -->
+        <aside class="card picker">
+            <h3>My Programs</h3>
+            <small>Pick a number to open it</small>
+            <div class="menu" id="menu"></div>
+        </aside>
+
+        <!-- Content -->
+        <section class="content">
+
+            <!-- Question -->
+            <div class="card question">
+                <span id="qnumber">Welcome</span>
+                <p id="question">Select a program from the left to view its question, code and output.</p>
+            </div>
+
+            <!-- Code window -->
+            <div class="window">
+                <div class="window-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="file-name" id="filename">program.c</span>
+                    <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copy code</button>
+                </div>
+                <div class="code-box">
+                    <pre id="output">Your selected program code will appear here...</pre>
+                </div>
+            </div>
+
+            <!-- Output window -->
+            <div class="window">
+                <div class="window-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="file-name">Program Output</span>
+                </div>
+                <div class="result-box">
+                    <pre id="result">Select a program to view its sample output.</pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Ananya Malgara | 2026 | C Programming Project</p>
+
+        <div class="footer-links">
+            <a href="https://github.com/ananyamalgara-ai" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ananya-malgara-b81457448" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        let filenames = [
+            "Cprogramming/Cprogramming/programs/Assignment 1(Q.17)/assignment 1(Q.17).c",
+            "programs/Assignment 2 (Q.19)/assignment 2 (Q.19).c",
+            "programs/Assignment 3 (Q.22)/Question22.c",
+            "programs/Assignment 4(Q.27)/Assignment 4 (Q.27).c",
+            "programs/Assignment 5(Q.28)/Assignment 5(Q.28).c",
+            "programs/Assignment 6 (Q.29)/Assignment6.c",
+            "programs/Assignment 7 (Q.32)/Assignment 7 (Q .32).c",
+            "programs/Assignment 8 (Q.34)/Assignment 8 (Q.34).c",
+            "programs/Assignment 9(Q.35)/assignmnet 9.c",
+            "programs/Assignmnet 10(Q.37)/Untitled1.c",
+            "programs/Assignment 11(Q.38)/aasignmnet 11.c",
+            "programs/Assignmnet 12(Q.41)/sorting.c",
+            "programs/Assignment 13Q.42)/Assignment 13(Q.42).c",
+            "programs/Assinment 14(Q.43)/assignment (Q.43).c",
+            "programs/Assignment15(Q.51)/Untitled1.c",
+            "programs/Assignmnet 16(Q.47)/Untitled1.c",
+            "programs/Assignmnet 17(Q.48)/Untitled1.c",
+            "programs/Assignment 18(Q.54)/Untitled1.c",
+            "programs/Assignment 19 (Q.61)/Untitled1.c",
+            "programs/Assignmnet 20(Q.62)/Untitled1.c"
+        ];
+
+        let quesNames = [
+            "Write a program to print Hello World",
+            "Write a program to add two numbers",
+            "Write a program to subtract two numbers",
+            "Write a program to multiply two numbers",
+            "Write a program to divide two numbers",
+            "Write a program to find the largest of three numbers",
+            "Write a program to find the smallest of three numbers",
+            "Write a program to check if a number is even or odd",
+            "Write a program to check if a number is prime or not",
+            "Write a program to find the factorial of a number",
+            "Write a program to print Hello World",
+            "Write a program to add two numbers",
+            "Write a program to subtract two numbers",
+            "Write a program to multiply two numbers",
+            "Write a program to divide two numbers",
+            "Write a program to find the largest of three numbers",
+            "Write a program to find the smallest of three numbers",
+            "Write a program to check if a number is even or odd",
+            "Write a program to check if a number is prime or not",
+            "Write a program to find the factorial of a number"
+        ];
+
+        // Sample Output Preview
+        let sampleOutputs = [
+            "Hello World!",
+            "Enter two numbers: 10 20\nSum = 30",
+            "Enter two numbers: 20 10\nDifference = 10",
+            "Enter two numbers: 5 4\nProduct = 20",
+            "Enter two numbers: 20 5\nDivision = 4",
+            "Enter three numbers: 10 20 30\nLargest number = 30",
+            "Enter three numbers: 10 20 30\nSmallest number = 10",
+            "Enter a number: 8\n8 is Even",
+            "Enter a number: 7\n7 is a Prime Number",
+            "Enter a number: 5\nFactorial = 120",
+            "Hello World!",
+            "Enter two numbers: 15 25\nSum = 40",
+            "Enter two numbers: 30 10\nDifference = 20",
+            "Enter two numbers: 6 5\nProduct = 30",
+            "Enter two numbers: 50 10\nDivision = 5",
+            "Enter three numbers: 12 25 18\nLargest number = 25",
+            "Enter three numbers: 12 25 18\nSmallest number = 12",
+            "Enter a number: 9\n9 is Odd",
+            "Enter a number: 11\n11 is a Prime Number",
+            "Enter a number: 4\nFactorial = 24"
+        ];
+
+        // Build the number buttons automatically
+        let menu = document.getElementById("menu");
+
+        for (let i = 0; i < filenames.length; i++) {
+            let btn = document.createElement("button");
+            btn.textContent = i + 1;
+            btn.title = "Program " + (i + 1);
+            btn.onclick = function () { loadFile(i); };
+            menu.appendChild(btn);
+        }
+
+        function loadFile(index) {
+
+            let question = document.getElementById("question");
+            let qnumber = document.getElementById("qnumber");
+            let filename = document.getElementById("filename");
+            let output = document.getElementById("output");
+            let result = document.getElementById("result");
+
+            qnumber.textContent = "Program " + (index + 1);
+            question.textContent = quesNames[index];
+            filename.textContent = filenames[index].split("/").pop();
+
+            output.textContent = "Loading program...";
+            result.textContent = sampleOutputs[index] + "\n\n(Sample Output Preview)";
+
+            fetch(filenames[index])
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Program file not found! Please check file path.");
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    output.textContent = data;
+                })
+                .catch(error => {
+                    output.textContent = error.message;
+                });
+
+            // Highlight the selected button
+            let buttons = document.querySelectorAll(".menu button");
+            buttons.forEach(b => b.classList.remove("active"));
+            buttons[index].classList.add("active");
+        }
+
+        function copyCode() {
+            let btn = document.getElementById("copyBtn");
+            let code = document.getElementById("output").textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = "Copied!";
+                setTimeout(() => { btn.textContent = "Copy code"; }, 1500);
+            });
+        }
+
+    </script>
+
+</body>
+</html>
