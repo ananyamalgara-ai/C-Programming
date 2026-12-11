@@ -13,8 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
-
     <script src="https://kit.fontawesome.com/e98ca68c2a.js" crossorigin="anonymous"></script>
 </head>
 
@@ -189,7 +187,7 @@
             question.textContent = quesNames[index];
             filename.textContent = filenames[index].split("/").pop();
 
-            output.textContent = "Loading program...";
+            // output.textContent = "Loading program...";
             result.textContent = sampleOutputs[index] + "\n\n(Sample Output Preview)";
 
             fetch(filenames[index])

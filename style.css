@@ -37,7 +37,7 @@ body {
 .header {
     background: var(--primary-dark);
     color: white;
-    padding: 40px 24px 70px;
+    padding: 40px 24px 44px;
 }
 
 .header-inner {
@@ -71,10 +71,10 @@ body {
 /* ---------- Layout ---------- */
 .main {
     max-width: 1200px;
-    margin: -40px auto 40px;   /* pulls the cards up over the header */
+    margin: 32px auto 40px;
     padding: 0 24px;
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 300px 1fr;
     gap: 24px;
     align-items: start;
 }
@@ -107,14 +107,14 @@ body {
 .menu {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 12px;
 }
 
 .menu button {
     font-family: var(--font-main);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
-    padding: 12px 0;
+    padding: 20px 0;
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink);
@@ -301,6 +301,10 @@ body {
 
     .menu {
         grid-template-columns: repeat(5, 1fr);
+    }
+
+    .menu button {
+        padding: 16px 0;
     }
 
     .header h1 {
